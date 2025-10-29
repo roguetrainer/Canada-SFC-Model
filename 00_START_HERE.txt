@@ -1,0 +1,177 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    CANADIAN SFC MODEL - START HERE                         ║
+║                                                                            ║
+║          Based on the Italian SFC Model by Canelli & Veronese Passarella  ║
+║          Original: https://github.com/marcoverpas/Italy-SFC-Model         ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📚 DOCUMENTATION FILES (Read these first!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. INDEX.md              ← 🌟 START HERE - Complete file guide & navigation
+ 2. PROJECT_SUMMARY.md    ← Overview: what's included, how to use, next steps
+ 3. QUICKSTART.md         ← Step-by-step setup guide (30 minutes)
+ 4. README.md             ← Comprehensive documentation & model description
+ 5. CITATION.md           ← ⚠️  REQUIRED READING - How to cite properly
+ 6. LICENSE.md            ← Terms of use & attribution requirements
+
+
+💻 CODE FILES (R scripts)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 7. Canada_SFC_model.r           - Main model (121 equations, 630 lines)
+ 8. statcan_data_extraction.r    - Data extraction framework (465 lines)
+ 9. example_analysis.r           - Working examples & scenarios (440 lines)
+
+
+⚡ QUICK START COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open R or RStudio and run:
+
+   # Install packages (first time only)
+   install.packages(c("bimets", "knitr", "httr", "jsonlite", "dplyr", "tidyr"))
+   
+   # Extract data (5 minutes)
+   source("statcan_data_extraction.r")
+   DataCA <- extract_canadian_data(1995, 2021)
+   
+   # Load model (5 minutes)
+   source("Canada_SFC_model.r")
+   
+   # Run examples (20 minutes)
+   source("example_analysis.r")
+
+
+🎯 CHOOSE YOUR PATH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👨‍🔬 RESEARCHER
+   1. Read: PROJECT_SUMMARY.md (understanding)
+   2. Read: CITATION.md (REQUIRED - attribution)
+   3. Follow: QUICKSTART.md (implementation)
+   4. Study: Canada_SFC_model.r (equations)
+   5. Customize: For your research question
+
+📊 POLICY ANALYST
+   1. Read: README.md (overview)
+   2. Follow: QUICKSTART.md (setup)
+   3. Run: example_analysis.r (scenarios)
+   4. Modify: For your policy questions
+   5. Remember: Model limitations
+
+🎓 STUDENT
+   1. Read: INDEX.md (navigation)
+   2. Learn: QUICKSTART.md (hands-on)
+   3. Study: Canada_SFC_model.r (structure)
+   4. Experiment: example_analysis.r (practice)
+   5. Read: Original papers (theory)
+
+
+⚠️  CRITICAL REMINDERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 ATTRIBUTION IS MANDATORY
+   This Canadian model is based VERY CLOSELY on the Italian SFC Model.
+   
+   You MUST cite:
+   • Canelli, R. and Veronese Passarella, M. (original authors)
+   • Original repository: https://github.com/marcoverpas/Italy-SFC-Model
+   • Original publications (see CITATION.md)
+   
+   Read CITATION.md before using this model!
+
+📊 DATA STATUS
+   Current version uses SYNTHETIC DEMONSTRATION DATA.
+   For research/policy use, implement real Statistics Canada API calls.
+   See statcan_data_extraction.r for framework.
+
+🔒 LICENSE
+   Check LICENSE.md for terms of use.
+   Contact original authors for commercial use questions.
+
+
+📋 MODEL SPECIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Sectors:     6 (Households, Firms, Government, Banks, Central Bank, Foreign)
+   Assets:      6 (Cash, Deposits, Securities, Loans, Shares, Other)
+   Equations:   121 total (40 behavioral, 81 identities)
+   Parameters:  77 coefficients to estimate
+   Frequency:   Annual
+   Period:      1995-2021 (data), 2020-2028 (projections)
+   Framework:   Stock-Flow Consistent (SFC), Post-Keynesian
+
+
+🔗 IMPORTANT LINKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Original Italian Model:
+   https://github.com/marcoverpas/Italy-SFC-Model
+   
+   Statistics Canada:
+   https://www.statcan.gc.ca/
+   
+   Statistics Canada API:
+   https://www.statcan.gc.ca/en/developers/wds/user-guide
+   
+   BIMETS Package:
+   https://CRAN.R-project.org/package=bimets
+
+
+📧 SUPPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Canadian Model:     Open issue on repository
+   Original Model:     marco.veronesepassarella@univaq.it
+   Methodology:        See Godley & Lavoie (2007)
+   R/BIMETS:          Package documentation
+
+
+✅ PRE-USE CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Before using this model:
+   
+   [ ] Read attribution requirements (CITATION.md)
+   [ ] Understand this is a derivative work
+   [ ] Have citations ready for original model
+   [ ] Reviewed model limitations
+   [ ] Installed R and required packages
+   [ ] Read licensing terms (LICENSE.md)
+   [ ] Understand current data is synthetic
+   [ ] Ready to implement real data if needed
+
+
+📊 FILE SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Total Files:        9
+   Total Size:         98 KB
+   Lines of Code:      ~2,850
+   Documentation:      6 files
+   R Scripts:          3 files
+   
+   Created:            October 29, 2025
+   Based on:           Italian SFC Model (2024)
+   Original Authors:   Canelli & Veronese Passarella
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    🚀 Ready to get started?
+                    
+                    1. Read INDEX.md for navigation
+                    2. Follow QUICKSTART.md for setup
+                    3. Always cite the original model!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                 Questions? Check the documentation files!
+                 
+         Remember: This model is based very closely on the Italian 
+         SFC Model. Attribution to the original authors is mandatory.
+
+═══════════════════════════════════════════════════════════════════════════════
